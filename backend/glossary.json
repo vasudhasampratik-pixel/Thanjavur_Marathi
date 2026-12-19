@@ -57,6 +57,7 @@
     {"english":"decorate","english_variants":[],"standard":{"romanized":["sajva"],"devanagari":["सजवा"]},"tm_romanized":"alankaar","tm_devanagari":"अलंकार"},
     {"english":"sweet","english_variants":[],"standard":{"romanized":["god"],"devanagari":["गोड"]},"tm_romanized":"gulcheet","tm_devanagari":"गुलचीट"},
     {"english":"crowd","english_variants":[],"standard":{"romanized":["gardi"],"devanagari":["गर्दी"]},"tm_romanized":"gump","tm_devanagari":"गुंप"},
-    {"english":"small","english_variants":[],"standard":{"romanized":["lhaan"],"devanagari":["लहान"]},"tm_romanized":"chumna","tm_devanagari":"चुमना"}
+    {"english":"small","english_variants":[],"standard":{"romanized":["lhaan"],"devanagari":["लहान"]},"tm_romanized":"chumna","tm_devanagari":"चुमना"},
+    {"english":"fruit","english_variants":[],"standard":{"romanized":["phale"],"devanagari":["फळे"]},"tm_romanized":"pandu","tm_devanagari":"पंडु"}
   ]
 }

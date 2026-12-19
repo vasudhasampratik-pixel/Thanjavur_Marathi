@@ -13,6 +13,9 @@ class Settings:
     max_input_characters: int = int(os.getenv("MAX_INPUT_CHARACTERS", "500"))
     allowed_origins: tuple[str, ...] = tuple(
         origin.strip()
-        for origin in os.getenv("ALLOWED_ORIGIN", "http://localhost:5173").split(",")
+        for origin in os.getenv(
+            "ALLOWED_ORIGIN",
+            "https://vasudhasampratik-pixel.github.io,http://localhost:5173",
+        ).split(",")
         if origin.strip()
     )

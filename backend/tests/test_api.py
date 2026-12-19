@@ -71,6 +71,19 @@ def test_health_endpoint_reports_model_state():
     assert response.json() == {"status": "ok", "modelReady": True}
 
 
+def test_github_pages_origin_is_allowed_by_default():
+    client = make_client()
+    response = client.options(
+        "/translate",
+        headers={
+            "Origin": "https://vasudhasampratik-pixel.github.io",
+            "Access-Control-Request-Method": "POST",
+        },
+    )
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "https://vasudhasampratik-pixel.github.io"
+
+
 def test_missing_and_invalid_tokens_are_rejected(monkeypatch):
     client = make_client()
     assert client.post("/translate", json={"text": "hello"}).status_code == 401

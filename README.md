@@ -150,7 +150,7 @@ gcloud run deploy thanjavur-translation \
     --concurrency 1 \
     --timeout 300 \
     --max-instances 2 \
-    --set-env-vars MODEL_VERSION=base-v1,MODEL_ID=ai4bharat/indictrans2-en-indic-dist-200M,SOURCE_LANGUAGE=eng_Latn,TARGET_LANGUAGE=mar_Deva,DAILY_TRANSLATION_LIMIT=20,MAX_INPUT_CHARACTERS=500,ALLOWED_ORIGIN=https://OWNER.github.io/Thanjavur_Marathi \
+    --set-env-vars MODEL_VERSION=base-v1,MODEL_ID=ai4bharat/indictrans2-en-indic-dist-200M,SOURCE_LANGUAGE=eng_Latn,TARGET_LANGUAGE=mar_Deva,DAILY_TRANSLATION_LIMIT=20,MAX_INPUT_CHARACTERS=500,ALLOWED_ORIGIN=https://vasudhasampratik-pixel.github.io,http://localhost:5173 \
     --service-account TRANSLATION_RUNTIME_SERVICE_ACCOUNT
 ```
 

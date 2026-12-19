@@ -10,8 +10,10 @@ from firebase_admin import firestore
 
 from .auth import AuthenticationError, verify_bearer_token
 from .config import Settings
+from .glossary import Glossary
 from .model import IndicTrans2Model, ModelNotReadyError
 from .quota import FirestoreUsageStore, QuotaExceededError, UsageStore
+from pathlib import Path
 
 
 class TranslationRequest(BaseModel):
@@ -45,6 +47,9 @@ def create_app(
         except Exception:
             usage_store = UnavailableUsageStore()
 
+    glossary_path = Path(__file__).resolve().parent.parent / "glossary.json"
+    glossary = Glossary.from_json(glossary_path) if glossary_path.exists() else Glossary()
+
     @asynccontextmanager
     async def lifespan(_: FastAPI):
         if load_model and not translation_model.ready:
@@ -55,6 +60,7 @@ def create_app(
     app.state.settings = config
     app.state.translation_model = translation_model
     app.state.usage_store = usage_store
+    app.state.glossary = glossary
 
     app.add_middleware(
         CORSMiddleware,
@@ -99,11 +105,17 @@ def create_app(
         usage = app.state.usage_store.reserve(uid)
         started = perf_counter()
         translation = translation_model.translate(text)
+        glossary_result = app.state.glossary.apply(text, translation)
         _ = perf_counter() - started
         return {
-            "translation": translation,
-            "modelVersion": config.model_version,
+            "translation": glossary_result.translation,
+            "modelVersion": "indic_tdm" if glossary_result.applied else config.model_version,
+            "modelTag": "indic_tdm" if glossary_result.applied else config.model_version,
             "usage": usage,
+            "glossary": {
+                "matchedEnglishTerms": list(glossary_result.matched_english_terms),
+                "replacements": [dict(item) for item in glossary_result.replacements],
+            },
         }
 
     return app

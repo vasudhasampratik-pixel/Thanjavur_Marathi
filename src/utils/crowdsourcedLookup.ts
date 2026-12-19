@@ -31,6 +31,7 @@ export interface TranslationOutcome {
   latencyMs: number;
   dataQualityWarnings: string[];
   modelVersion?: string;
+  modelTag?: string;
   quota?: TranslationQuota;
 }
 

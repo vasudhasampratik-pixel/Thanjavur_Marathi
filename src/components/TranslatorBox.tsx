@@ -201,7 +201,7 @@ export function TranslatorBox() {
       </div>
 
       {query && isTranslating && (
-        <div className="card p-6 text-center text-sm text-gray-700">Translating with the base IndicTrans2 model…</div>
+        <div className="card p-6 text-center text-sm text-gray-700">Translating…</div>
       )}
 
       {query && !isTranslating && (
@@ -242,7 +242,9 @@ export function TranslatorBox() {
             <div className="card border-saffron-200">
               <p className="text-xs uppercase tracking-wide text-gray-700 font-semibold">AI translation</p>
               <p className="devanagari mt-3 text-5xl font-bold text-saffron-600 leading-tight">{outcome.devanagariText || '—'}</p>
-              <p className="mt-3 text-xs text-gray-600">Model {outcome.modelVersion || 'base-v1'}</p>
+              <p className="mt-3 text-xs text-gray-600">
+                Model {outcome.modelTag || outcome.modelVersion || 'base-v1'}
+              </p>
               {outcome.quota && (
                 <p className="mt-1 text-xs text-gray-600">{outcome.quota.remaining} translations remaining today</p>
               )}

@@ -362,6 +362,7 @@
     {"id":"misc_036","english":"affection","english_variants":[],"tm_romanized":"anthakarna","tm_devanagari":"अन्थकर्ण","category":"misc"},
     {"id":"misc_037","english":"measurement for one cubit","english_variants":[],"tm_romanized":"ek haath","tm_devanagari":"एक हाथ","category":"misc"},
     {"id":"misc_038","english":"yard measurement","english_variants":[],"tm_romanized":"gaj","tm_devanagari":"गज","category":"misc"},
+    {"id":"misc_039","english":"toys","english_variants":[],"tm_romanized":"bavolli","tm_devanagari":"बावोळी","category":"misc"},
 
     {"id":"nature_048","english":"rain","english_variants":["rainy"],"tm_romanized":"paous","tm_devanagari":"पौसा","category":"nature"},
     {"id":"nature_548","english":"monsoon","english_variants":[],"tm_romanized":"paousach mahine","tm_devanagari":"पौसाच महीने","category":"nature"},

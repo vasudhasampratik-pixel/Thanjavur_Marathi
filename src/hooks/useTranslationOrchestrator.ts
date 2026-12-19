@@ -27,6 +27,7 @@ interface UseTranslationOrchestratorResult {
 interface TranslationApiResponse {
   translation: string;
   modelVersion: string;
+  modelTag?: string;
   usage: TranslationOutcome['quota'];
 }
 
@@ -157,6 +158,7 @@ export function useTranslationOrchestrator(): UseTranslationOrchestratorResult {
         latencyMs: Math.round(performance.now() - startedAt),
         dataQualityWarnings: [],
         modelVersion: payload.modelVersion,
+        modelTag: payload.modelTag,
         quota: payload.usage,
       };
     } catch (error) {

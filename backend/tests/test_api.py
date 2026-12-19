@@ -7,6 +7,8 @@ from app.auth import AuthenticationError
 from app.model import ModelNotReadyError
 from app.main import create_app
 from app.quota import QuotaExceededError
+from app.glossary import Glossary
+from pathlib import Path
 
 
 @dataclass
@@ -29,6 +31,28 @@ class FakeUsageStore:
         count += 1
         self.counts[uid] = count
         return {"used": count, "limit": self.limit, "remaining": self.limit - count, "date": "2026-09-17"}
+
+
+def test_glossary_replaces_standard_marathi_word_only():
+    glossary = Glossary.from_json(Path(__file__).resolve().parent.parent / "glossary.json")
+    result = glossary.apply(
+        "Open the door and enter.",
+        "दरवाजा उघडा आणि आत जा.",
+    )
+    assert result.translation == "कवाड उघडा आणि आत जा."
+    assert result.matched_english_terms == ("door",)
+    assert result.applied is True
+
+
+def test_glossary_does_not_match_door_in_doorstep():
+    glossary = Glossary.from_json(Path(__file__).resolve().parent.parent / "glossary.json")
+    result = glossary.apply(
+        "A doorstep is wet.",
+        "दरवाजा पायरी ओली आहे.",
+    )
+    assert result.translation == "दरवाजा पायरी ओली आहे."
+    assert result.matched_english_terms == ()
+    assert result.applied is False
 
 
 def make_client(model=None, store=None):

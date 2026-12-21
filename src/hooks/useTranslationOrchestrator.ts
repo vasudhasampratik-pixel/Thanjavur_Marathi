@@ -26,6 +26,7 @@ interface UseTranslationOrchestratorResult {
 
 interface TranslationApiResponse {
   translation: string;
+  romanizedText?: string;
   modelVersion: string;
   modelTag?: string;
   usage: TranslationOutcome['quota'];
@@ -151,7 +152,7 @@ export function useTranslationOrchestrator(): UseTranslationOrchestratorResult {
 
       return {
         originalInput: input,
-        romanisedText: '',
+        romanisedText: payload.romanizedText || '',
         devanagariText: payload.translation,
         matchType: 'backend-ai',
         verified: false,

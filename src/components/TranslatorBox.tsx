@@ -242,6 +242,7 @@ export function TranslatorBox() {
             <div className="card border-saffron-200">
               <p className="text-xs uppercase tracking-wide text-gray-700 font-semibold">AI translation</p>
               <p className="devanagari mt-3 text-5xl font-bold text-saffron-600 leading-tight">{outcome.devanagariText || '—'}</p>
+              <p className="mt-2 text-xl font-semibold text-peacock-700">{outcome.romanisedText || '—'}</p>
               <p className="mt-3 text-xs text-gray-600">
                 Model {outcome.modelTag || outcome.modelVersion || 'base-v1'}
               </p>

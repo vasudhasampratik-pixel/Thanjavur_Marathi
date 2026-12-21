@@ -12,6 +12,7 @@ from .auth import AuthenticationError, verify_bearer_token
 from .config import Settings
 from .glossary import Glossary
 from .model import IndicTrans2Model, ModelNotReadyError
+from .romanizer import MarathiRomanizer
 from .quota import FirestoreUsageStore, QuotaExceededError, UsageStore
 from pathlib import Path
 
@@ -61,6 +62,7 @@ def create_app(
     app.state.translation_model = translation_model
     app.state.usage_store = usage_store
     app.state.glossary = glossary
+    app.state.romanizer = MarathiRomanizer(glossary)
 
     app.add_middleware(
         CORSMiddleware,
@@ -106,9 +108,11 @@ def create_app(
         started = perf_counter()
         translation = translation_model.translate(text)
         glossary_result = app.state.glossary.apply(text, translation)
+        romanized = app.state.romanizer.romanize(glossary_result.translation)
         _ = perf_counter() - started
         return {
             "translation": glossary_result.translation,
+            "romanizedText": romanized,
             "modelVersion": "indic_tdm" if glossary_result.applied else config.model_version,
             "modelTag": "indic_tdm" if glossary_result.applied else config.model_version,
             "usage": usage,

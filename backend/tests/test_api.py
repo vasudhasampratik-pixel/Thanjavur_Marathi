@@ -116,6 +116,7 @@ def test_valid_translation_attaches_quota(monkeypatch):
     response = make_client().post("/translate", headers={"Authorization": "Bearer token"}, json={"text": "hello"})
     assert response.status_code == 200
     assert response.json()["translation"] == "translated: hello"
+    assert "romanizedText" in response.json()
     assert response.json()["usage"]["remaining"] == 19
 
 

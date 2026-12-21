@@ -2,7 +2,7 @@
 
 ## Goal
 
-Add Marathi Romanized text beneath or beside the existing Devanagari translation.
+Add Marathi Romanized text beneath the existing Devanagari translation.
 
 IndicXlit should provide Romanized text only. It should not translate text or replace the IndicTrans2 translation pipeline.
 

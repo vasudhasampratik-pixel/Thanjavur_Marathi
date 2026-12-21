@@ -147,7 +147,7 @@
     {"id":"emotions_016","english":"show-off","english_variants":[],"tm_romanized":"jhamb","tm_devanagari":"झंब","category":"emotions"},
     {"id":"emotions_017","english":"soft / gentle","english_variants":[],"tm_romanized":"sowmya","tm_devanagari":"सौम्य","category":"emotions"},
     {"id":"emotions_018","english":"rough","english_variants":[],"tm_romanized":"moratt","tm_devanagari":"मोरट्","category":"emotions"},
-    {"id":"emotions_019","english":"naughty","english_variants":[],"tm_romanized":"kodi","tm_devanagari":"कोडी","category":"emotions"},
+    {"id":"emotions_019","english":"mischief","english_variants":[],"tm_romanized":"khodi","tm_devanagari":"कोडी","category":"emotions"},
     {"id":"emotions_020","english":"mischievous","english_variants":["wicked", "evil"],"tm_romanized":"dushtapan","tm_devanagari":"दुष्टपण","category":"emotions"},
     {"id":"emotions_021","english":"dignified","english_variants":[],"tm_romanized":"gambhir","tm_devanagari":"गंभीर","category":"emotions"},
     {"id":"emotions_022","english":"liking","english_variants":["fondness"],"tm_romanized":"aavad","tm_devanagari":"आवड","category":"emotions"},

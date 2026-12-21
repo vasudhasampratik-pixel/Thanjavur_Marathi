@@ -55,6 +55,26 @@ def test_glossary_does_not_match_door_in_doorstep():
     assert result.applied is False
 
 
+def test_glossary_replaces_necklace_and_sweet():
+    glossary = Glossary.from_json(Path(__file__).resolve().parent.parent / "glossary.json")
+    result = glossary.apply(
+        "The necklace is sweet.",
+        "हार गोड आहे.",
+    )
+    assert result.translation == "माळ गुलचीट आहे."
+    assert result.applied is True
+
+
+def test_glossary_replaces_inflected_toy_children_and_jealousy():
+    glossary = Glossary.from_json(Path(__file__).resolve().parent.parent / "glossary.json")
+    result = glossary.apply(
+        "I fear the girls are playing with the toy and the children are jealous of her",
+        "मला भेहें वाटते की ती पोरी खेळण्यांशी खेळत आहे आणि मुलांना तिचा इर्ष्या होत आहे",
+    )
+    assert result.translation == "मला भेहें वाटते की ती पोरी बावोळी खेळत आहे आणि लेंकर तिचा झ्ल्कापण होत आहे"
+    assert result.applied is True
+
+
 def make_client(model=None, store=None):
     app = create_app(
         settings=Settings(allowed_origins=("http://testserver",)),

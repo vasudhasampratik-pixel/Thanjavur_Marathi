@@ -16,6 +16,8 @@ class FakeXlitEngine:
             return {"mr": ["khoop"]}
         if word == "तिखट":
             raise RuntimeError("romanization failed")
+        if word == "ठेवणे":
+            return {"mr": "thevna"}
         return word
 
 
@@ -39,6 +41,11 @@ def test_exact_glossary_devanagari_override():
 
 def test_phrase_glossary_devanagari_override():
     assert make_romanizer().romanize("स्वयंपाकखोली") == "svampaak kholi"
+
+
+def test_control_stench_phrase_glossary_overrides():
+    romanizer = make_romanizer()
+    assert romanizer.romanize("घाण आटोप ठेवणे उधांडे कष्ट आहे") == "ghaan atop thevna udhande kashta aahe"
 
 
 def test_romanization_failure_preserves_word():

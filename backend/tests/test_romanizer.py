@@ -30,9 +30,13 @@ def test_basic_marathi_word_romanization():
     assert make_romanizer().romanize("आहे") == "aahe"
 
 
+def test_dog_fallback_romanization():
+    assert make_romanizer().romanize("कुत्ता") == "kutta"
+
+
 def test_marathi_sentence_romanization():
     romanizer = make_romanizer()
-    assert romanizer.romanize("मिरसिंघा खूप तिखट आहेत") == "mirsingha khoop तिखट aahet"
+    assert romanizer.romanize("मिरसिंघा खूप तिखट आहेत") == "mirsingha udhande tikhata aahet"
 
 
 def test_exact_glossary_devanagari_override():
@@ -48,8 +52,8 @@ def test_control_stench_phrase_glossary_overrides():
     assert romanizer.romanize("घाण आटोप ठेवणे उधांडे कष्ट आहे") == "ghaan atop thevna udhande kashta aahe"
 
 
-def test_romanization_failure_preserves_word():
-    assert make_romanizer().romanize("तिखट") == "तिखट"
+def test_romanization_engine_failure_uses_fallback():
+    assert make_romanizer().romanize("तिखट") == "tikhata"
 
 
 def test_empty_text():

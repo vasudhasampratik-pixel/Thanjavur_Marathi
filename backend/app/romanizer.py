@@ -81,15 +81,63 @@ class MarathiRomanizer:
 
     def _romanize_word(self, word: str) -> str:
         engine = self._ensure_engine()
-        if engine is None:
-            return word
+        if engine is not None:
+            try:
+                value = engine.translit_word(word, lang_code="mr", topk=1)
+                romanized = self._first_romanized_value(value)
+                if romanized and any(char.isascii() for char in romanized):
+                    return romanized
+            except Exception:
+                pass
+        return self._fallback_romanize(word)
 
-        try:
-            value = engine.translit_word(word, lang_code="mr", topk=1)
-            romanized = self._first_romanized_value(value)
-            return romanized or word
-        except Exception:
-            return word
+    @staticmethod
+    def _fallback_romanize(word: str) -> str:
+        consonants = {
+            "क": "ka", "ख": "kha", "ग": "ga", "घ": "gha",
+            "च": "cha", "छ": "chha", "ज": "ja", "झ": "jha",
+            "ट": "ta", "ठ": "tha", "ड": "da", "ढ": "dha", "ण": "na",
+            "त": "ta", "थ": "tha", "द": "da", "ध": "dha", "न": "na",
+            "प": "pa", "फ": "pha", "ब": "ba", "भ": "bha", "म": "ma",
+            "य": "ya", "र": "ra", "ल": "la", "व": "va",
+            "श": "sha", "ष": "sha", "स": "sa", "ह": "ha",
+            "ळ": "la",
+        }
+        vowels = {
+            "अ": "a", "आ": "aa", "इ": "i", "ई": "ee", "उ": "u", "ऊ": "oo",
+            "ए": "e", "ऐ": "ai", "ओ": "o", "औ": "au",
+        }
+        matras = {
+            "ा": "a", "ि": "i", "ी": "ee", "ु": "u", "ू": "oo",
+            "ृ": "ri", "े": "e", "ै": "ai", "ो": "o", "ौ": "au",
+        }
+
+        output = ""
+        index = 0
+        while index < len(word):
+            char = word[index]
+            if char in consonants:
+                consonant = consonants[char]
+                next_index = index + 1
+                if next_index < len(word) and word[next_index] == "\u094d":
+                    output += consonant[:-1]
+                    index += 2
+                    continue
+                if next_index < len(word) and word[next_index] in matras:
+                    output += consonant[:-1] + matras[word[next_index]]
+                    index += 2
+                    continue
+                output += consonant
+            elif char in vowels:
+                output += vowels[char]
+            elif char in ("\u0901", "\u0902", "\u093c"):
+                pass
+            elif char == "\u094d":
+                pass
+            else:
+                output += char
+            index += 1
+        return output or word
 
     def romanize(self, text: str) -> str:
         if not text or not text.strip():

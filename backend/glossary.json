@@ -1,5 +1,7 @@
 {
   "entries": [
+    {"english":"which","english_variants":[],"standard":{"romanized":["jyaachi"],"devanagari":["ज्याची"]},"tm_romanized":"kontha","tm_devanagari":"कोणता"},
+    {"english":"why","english_variants":[],"standard":{"romanized":["kaa"],"devanagari":["का"]},"tm_romanized":"kasaala","tm_devanagari":"कसाला"},
     {"english":"chilli","english_variants":[],"standard":{"romanized":["mirchi"],"devanagari":["मिरची"]},"tm_romanized":"mirsingha","tm_devanagari":"मिरसिंघा"},
     {"english":"starberry","english_variants":[],"standard":{"romanized":["starberry"],"devanagari":["स्टारबेरी"]},"tm_romanized":"avalle","tm_devanagari":"अवळे"},
     {"english":"spit red lentil","english_variants":["split red lentil"],"standard":{"romanized":["laal masoor dal"],"devanagari":["लाल मसूर दाल"]},"tm_romanized":"tureech dal","tm_devanagari":"तुरीच दाल"},
